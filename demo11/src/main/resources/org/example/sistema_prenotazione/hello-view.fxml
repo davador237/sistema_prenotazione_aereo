@@ -1,0 +1,514 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="org.example.sistema_prenotazione.Main"
+           styleClass="root">
+
+    <fx:define>
+        <ToggleGroup fx:id="gruppoClasse"/>
+    </fx:define>
+
+    <!-- ===================== HOME ===================== -->
+    <VBox fx:id="homePane" styleClass="page">
+
+        <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="12">
+            <VBox HBox.hgrow="ALWAYS">
+                <Label text="✈ AeroItalia" styleClass="logo-title"/>
+                <Label text="Sistema prenotazione voli" styleClass="logo-subtitle"/>
+            </VBox>
+            <Button text="👤" styleClass="circle-btn"/>
+            <Button text="🔍" styleClass="circle-dark"/>
+            <Button text="☰" styleClass="circle-dark"/>
+        </HBox>
+
+        <ScrollPane fitToWidth="true" styleClass="clean-scroll">
+            <VBox spacing="22" styleClass="content">
+                <padding>
+                    <Insets top="22" right="16" bottom="30" left="16"/>
+                </padding>
+
+                <HBox spacing="30" alignment="CENTER" styleClass="tabs">
+                    <Label text="Biglietti aerei" styleClass="tab-active"/>
+                    <Label text="Vedi di più" styleClass="tab-link"/>
+                </HBox>
+
+                <VBox spacing="14" styleClass="search-card">
+
+                    <Label text="◷ Ultime ricerche" styleClass="last-search"/>
+
+                    <VBox spacing="8" styleClass="input-box">
+                        <Label text="✈ Partenza da" styleClass="input-label"/>
+                        <ComboBox fx:id="cmbHomePartenza"
+                                  maxWidth="Infinity"
+                                  styleClass="big-combo"/>
+                    </VBox>
+
+                    <Button text="⇅"
+                            onAction="#scambiaHome"
+                            styleClass="swap-floating"/>
+
+                    <VBox spacing="8" styleClass="input-box">
+                        <Label text="🛬 Arrivo a" styleClass="input-label"/>
+                        <ComboBox fx:id="cmbHomeArrivo"
+                                  maxWidth="Infinity"
+                                  styleClass="big-combo"/>
+                    </VBox>
+
+                    <Button text="ACQUISTA"
+                            onAction="#apriRicercaCompleta"
+                            styleClass="red-main-button"/>
+                </VBox>
+
+                <HBox styleClass="info-card" spacing="14">
+                    <Label text="ⓘ" styleClass="info-icon"/>
+                    <VBox>
+                        <Label text="Offerte voli estate 2026" styleClass="info-title"/>
+                        <Label text="Prenota in anticipo e trova le migliori tariffe per le tue destinazioni preferite."
+                               wrapText="true"
+                               styleClass="info-text"/>
+                    </VBox>
+                </HBox>
+
+                <VBox styleClass="banner-card">
+                    <Label text="Viaggia nel mondo con AeroItalia" styleClass="banner-title"/>
+                    <Label text="Scopri voli nazionali e internazionali con servizi premium, bagagli e scelta posto."
+                           wrapText="true"
+                           styleClass="banner-text"/>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </VBox>
+
+    <!-- ===================== RICERCA COMPLETA ===================== -->
+    <VBox fx:id="searchPane" styleClass="page">
+
+        <HBox styleClass="modal-header" alignment="CENTER_LEFT">
+            <Label text="Acquista" styleClass="modal-title" HBox.hgrow="ALWAYS"/>
+            <Button text="×" onAction="#tornaHome" styleClass="close-btn"/>
+        </HBox>
+
+        <ScrollPane fitToWidth="true" styleClass="clean-scroll">
+            <VBox spacing="18" styleClass="content">
+                <padding>
+                    <Insets top="12" right="16" bottom="30" left="16"/>
+                </padding>
+
+                <VBox spacing="8" styleClass="input-box">
+                    <Label text="✈ Partenza da" styleClass="input-label"/>
+                    <ComboBox fx:id="cmbPartenza"
+                              maxWidth="Infinity"
+                              styleClass="big-combo"/>
+                </VBox>
+
+                <Button text="⇅"
+                        onAction="#scambiaRicerca"
+                        styleClass="swap-search"/>
+
+                <VBox spacing="8" styleClass="input-box">
+                    <Label text="🛬 Arrivo a" styleClass="input-label"/>
+                    <ComboBox fx:id="cmbArrivo"
+                              maxWidth="Infinity"
+                              styleClass="big-combo"/>
+                </VBox>
+
+                <HBox spacing="12">
+                    <VBox spacing="8" styleClass="input-box" HBox.hgrow="ALWAYS">
+                        <Label text="📅 Andata" styleClass="input-label"/>
+                        <DatePicker fx:id="dataAndata"
+                                    maxWidth="Infinity"
+                                    styleClass="date-custom"/>
+                    </VBox>
+
+                    <VBox spacing="8" styleClass="input-box-small">
+                        <Label text="Orario" styleClass="input-label"/>
+                        <TextField fx:id="txtOra" styleClass="time-field"/>
+                    </VBox>
+                </HBox>
+
+                <VBox spacing="8" styleClass="input-box">
+                    <Label text="👥 Passeggeri" styleClass="input-label"/>
+                    <Spinner fx:id="spinnerPasseggeri"
+                             editable="true"
+                             styleClass="spinner-custom"/>
+                </VBox>
+
+                <VBox spacing="8" styleClass="input-box">
+                    <Label text="⚙ Soluzioni" styleClass="input-label"/>
+                    <Label text="Soluzioni principali" styleClass="strong-value"/>
+                </VBox>
+
+                <Label text="🎟 Aggiungi buono sconto" styleClass="discount-link"/>
+
+                <Region minHeight="80"/>
+
+                <Button text="CERCA"
+                        onAction="#cercaVoli"
+                        styleClass="red-main-button"/>
+            </VBox>
+        </ScrollPane>
+    </VBox>
+
+    <!-- ===================== RISULTATI VOLI ===================== -->
+    <VBox fx:id="resultsPane" styleClass="page">
+
+        <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="12">
+            <VBox HBox.hgrow="ALWAYS">
+                <Label text="✈ AeroItalia" styleClass="logo-title"/>
+                <Label text="Sistema prenotazione voli" styleClass="logo-subtitle"/>
+            </VBox>
+            <Button text="👤" styleClass="circle-btn"/>
+            <Button text="🛒" styleClass="circle-dark"/>
+            <Button text="☰" styleClass="circle-dark"/>
+        </HBox>
+
+        <VBox spacing="4" styleClass="route-header">
+            <HBox alignment="CENTER_LEFT">
+                <VBox HBox.hgrow="ALWAYS">
+                    <Label fx:id="lblHeaderResults"
+                           text="Parigi → Milano"
+                           styleClass="route-title"/>
+
+                    <Label fx:id="lblSubHeaderResults"
+                           text="7 Giu 2026 16:00 • 1 Adulto"
+                           styleClass="route-subtitle"/>
+                </VBox>
+
+                <Button text="✎"
+                        onAction="#tornaRicerca"
+                        styleClass="edit-btn"/>
+
+                <Button text="⚙" styleClass="edit-btn"/>
+            </HBox>
+        </VBox>
+
+        <ListView fx:id="listVoli"
+                  styleClass="flight-list"
+                  VBox.vgrow="ALWAYS"/>
+
+        <HBox styleClass="bottom-bar">
+            <Button text="⌂"
+                    onAction="#tornaHome"
+                    styleClass="back-home-btn"/>
+        </HBox>
+    </VBox>
+
+    <!-- ===================== SCELTA SERVIZIO / CLASSE ===================== -->
+    <VBox fx:id="servicePane" styleClass="page">
+
+        <HBox styleClass="modal-header" alignment="CENTER_LEFT">
+            <Label text="SOLUZIONE VOLO"
+                   styleClass="service-title"
+                   HBox.hgrow="ALWAYS"/>
+
+            <Button text="Chiudi"
+                    onAction="#tornaRisultati"
+                    styleClass="plain-btn"/>
+        </HBox>
+
+        <ScrollPane fitToWidth="true" styleClass="clean-scroll">
+            <VBox spacing="18" styleClass="content">
+                <padding>
+                    <Insets top="12" right="16" bottom="120" left="16"/>
+                </padding>
+
+                <VBox spacing="4">
+                    <Label fx:id="lblServizioNumero"
+                           text="AEROITALIA AZ 3920"
+                           styleClass="service-flight"/>
+
+                    <Label fx:id="lblServizioTratta"
+                           text="Parigi → Milano"
+                           styleClass="service-route"/>
+
+                    <Label fx:id="lblServizioInfo"
+                           text="1 Adulto • 7 Giu 2026 • 16:35 - 18:05"
+                           styleClass="service-info"/>
+                </VBox>
+
+                <Label text="SELEZIONA SERVIZIO" styleClass="section-grey"/>
+
+                <HBox styleClass="class-tabs">
+                    <VBox styleClass="class-tab-active" HBox.hgrow="ALWAYS">
+                        <Label text="Economy" styleClass="class-tab-title"/>
+                        <Label text="miglior prezzo" styleClass="class-tab-sub"/>
+                    </VBox>
+
+                    <VBox styleClass="class-tab" HBox.hgrow="ALWAYS">
+                        <Label text="Business" styleClass="class-tab-title"/>
+                        <Label text="comfort extra" styleClass="class-tab-sub"/>
+                    </VBox>
+                </HBox>
+
+                <Label text="SELEZIONA OFFERTA" styleClass="section-grey"/>
+
+                <VBox spacing="12">
+                    <RadioButton fx:id="radioEconomy"
+                                 text="ECONOMY"
+                                 toggleGroup="$gruppoClasse"
+                                 onAction="#aggiornaPrezzi"
+                                 styleClass="offer-radio"/>
+
+                    <RadioButton fx:id="radioBusiness"
+                                 text="BUSINESS"
+                                 toggleGroup="$gruppoClasse"
+                                 onAction="#aggiornaPrezzi"
+                                 styleClass="offer-radio"/>
+
+                    <RadioButton fx:id="radioFirst"
+                                 text="FIRST CLASS"
+                                 toggleGroup="$gruppoClasse"
+                                 onAction="#aggiornaPrezzi"
+                                 styleClass="offer-radio"/>
+                </VBox>
+
+                <HBox styleClass="offer-card" alignment="CENTER_LEFT">
+                    <VBox HBox.hgrow="ALWAYS">
+                        <Label text="OFFERTA STANDARD" styleClass="offer-title"/>
+                        <Label text="Bagaglio a mano incluso, modifica con supplemento."
+                               wrapText="true"
+                               styleClass="offer-subtitle"/>
+                    </VBox>
+
+                    <Label fx:id="lblPrezzoServizio"
+                           text="79,90 €"
+                           styleClass="offer-price"/>
+                </HBox>
+
+                <Button text="VEDI ALTRE OFFERTE  ⓘ"
+                        styleClass="other-offers"/>
+            </VBox>
+        </ScrollPane>
+
+        <HBox styleClass="payment-bar" alignment="CENTER_LEFT">
+            <Button text="⌂"
+                    onAction="#tornaRisultati"
+                    styleClass="back-home-btn"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <VBox alignment="CENTER">
+                <Label text="SCEGLI POSTI" styleClass="seat-text"/>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <VBox alignment="CENTER">
+                <Label fx:id="lblTotaleBar"
+                       text="79,90 €"
+                       styleClass="cart-price"/>
+            </VBox>
+
+            <Button text="CONTINUA"
+                    onAction="#continuaDatiPasseggero"
+                    styleClass="continue-btn"/>
+        </HBox>
+    </VBox>
+
+    <!-- ===================== DATI PASSEGGERO ===================== -->
+    <VBox fx:id="passengerPane" styleClass="page">
+
+        <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="12">
+            <VBox HBox.hgrow="ALWAYS">
+                <Label text="✈ AeroItalia" styleClass="logo-title"/>
+                <Label text="Dati passeggero" styleClass="logo-subtitle"/>
+            </VBox>
+            <Button text="👤" styleClass="circle-btn"/>
+            <Button text="🛒" styleClass="circle-dark"/>
+            <Button text="☰" styleClass="circle-dark"/>
+        </HBox>
+
+        <ScrollPane fitToWidth="true" styleClass="clean-scroll">
+            <VBox spacing="18" styleClass="content">
+                <padding>
+                    <Insets top="18" right="16" bottom="120" left="16"/>
+                </padding>
+
+                <VBox styleClass="login-card" spacing="8">
+                    <Label text="Effettua il login o procedi senza autenticazione"
+                           wrapText="true"
+                           styleClass="login-title"/>
+
+                    <Label text="Accedendo potrai visualizzare e gestire i tuoi viaggi direttamente dalla tua Area Riservata"
+                           wrapText="true"
+                           styleClass="login-subtitle"/>
+
+                    <Button text="LOGIN" styleClass="red-main-button"/>
+                </VBox>
+
+                <Label text="Contatti acquirente/Passeggero 1"
+                       styleClass="passenger-title"/>
+
+                <HBox styleClass="warning-card" spacing="10">
+                    <Label text="⚠" styleClass="warning-icon"/>
+
+                    <Label text="I biglietti sono nominativi. Lascia anche l'email e/o il telefono nel caso dovessimo contattarti."
+                           wrapText="true"
+                           styleClass="warning-text"/>
+                </HBox>
+
+                <VBox spacing="14" styleClass="form-card">
+                    <TextField fx:id="txtNome"
+                               promptText="Nome*"
+                               styleClass="form-field"/>
+
+                    <TextField fx:id="txtCognome"
+                               promptText="Cognome*"
+                               styleClass="form-field"/>
+
+                    <DatePicker fx:id="dataNascita"
+                                promptText="Data di nascita"
+                                maxWidth="Infinity"
+                                styleClass="form-field"/>
+
+                    <TextField fx:id="txtTelefono"
+                               promptText="Contatto telefonico"
+                               styleClass="form-field"/>
+
+                    <TextField fx:id="txtEmail"
+                               promptText="Email*"
+                               styleClass="form-field"/>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+
+        <HBox styleClass="payment-bar" alignment="CENTER_LEFT">
+            <Button text="‹"
+                    onAction="#tornaServizio"
+                    styleClass="back-home-btn"/>
+
+            <VBox spacing="1">
+                <Label text="Tempo" styleClass="small-muted"/>
+                <Label text="09:43" styleClass="timer"/>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <VBox alignment="CENTER">
+                <Label fx:id="lblTotalePasseggero"
+                       text="79,90 €"
+                       styleClass="cart-price"/>
+
+                <Label text="VEDI" styleClass="see-link"/>
+            </VBox>
+
+            <Button text="CONFERMA"
+                    onAction="#confermaPrenotazione"
+                    styleClass="continue-btn"/>
+        </HBox>
+    </VBox>
+
+    <!-- ===================== CONFERMA FINALE ===================== -->
+    <VBox fx:id="confirmationPane" styleClass="page">
+
+        <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="12">
+            <VBox HBox.hgrow="ALWAYS">
+                <Label text="✈ AeroItalia" styleClass="logo-title"/>
+                <Label text="Conferma prenotazione" styleClass="logo-subtitle"/>
+            </VBox>
+            <Button text="☰" styleClass="circle-dark"/>
+        </HBox>
+
+        <ScrollPane fitToWidth="true" styleClass="clean-scroll">
+            <VBox spacing="22" styleClass="content">
+                <padding>
+                    <Insets top="28" right="18" bottom="35" left="18"/>
+                </padding>
+
+                <VBox spacing="18" styleClass="success-card">
+                    <Label text="✓" styleClass="success-icon"/>
+
+                    <Label text="PRENOTAZIONE EFFETTUATA CON SUCCESSO"
+                           wrapText="true"
+                           styleClass="success-title"/>
+
+                    <Label fx:id="lblConfermaMessaggio"
+                           wrapText="true"
+                           styleClass="success-message"/>
+                </VBox>
+
+                <VBox spacing="16" styleClass="summary-final-card">
+                    <Label text="Riepilogo prenotazione"
+                           styleClass="summary-final-title"/>
+
+                    <GridPane hgap="12" vgap="14">
+                        <Label text="Nome passeggero"
+                               styleClass="summary-key"
+                               GridPane.columnIndex="0"
+                               GridPane.rowIndex="0"/>
+
+                        <Label fx:id="lblConfermaNome"
+                               text="-"
+                               styleClass="summary-final-value"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="0"/>
+
+                        <Label text="Email"
+                               styleClass="summary-key"
+                               GridPane.columnIndex="0"
+                               GridPane.rowIndex="1"/>
+
+                        <Label fx:id="lblConfermaEmail"
+                               text="-"
+                               styleClass="summary-final-value"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="1"/>
+
+                        <Label text="Volo"
+                               styleClass="summary-key"
+                               GridPane.columnIndex="0"
+                               GridPane.rowIndex="2"/>
+
+                        <Label fx:id="lblConfermaVolo"
+                               text="-"
+                               wrapText="true"
+                               styleClass="summary-final-value"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="2"/>
+
+                        <Label text="Totale"
+                               styleClass="summary-key"
+                               GridPane.columnIndex="0"
+                               GridPane.rowIndex="3"/>
+
+                        <Label fx:id="lblConfermaPrezzo"
+                               text="-"
+                               styleClass="summary-price-final"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="3"/>
+
+                        <Label text="Codice"
+                               styleClass="summary-key"
+                               GridPane.columnIndex="0"
+                               GridPane.rowIndex="4"/>
+
+                        <Label fx:id="lblConfermaCodice"
+                               text="-"
+                               styleClass="summary-code"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="4"/>
+                    </GridPane>
+                </VBox>
+
+                <VBox spacing="10" styleClass="thanks-card">
+                    <Label text="Grazie per aver scelto AeroItalia."
+                           styleClass="thanks-title"/>
+
+                    <Label text="Controlla la tua email per completare il pagamento e ricevere il biglietto elettronico."
+                           wrapText="true"
+                           styleClass="thanks-text"/>
+                </VBox>
+
+                <Button text="NUOVA PRENOTAZIONE"
+                        onAction="#nuovaPrenotazione"
+                        styleClass="red-main-button"/>
+            </VBox>
+        </ScrollPane>
+    </VBox>
+
+</StackPane>

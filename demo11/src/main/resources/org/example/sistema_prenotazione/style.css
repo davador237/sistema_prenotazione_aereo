@@ -1,0 +1,543 @@
+.root {
+    -fx-background-color: #f3f5f8;
+    -fx-font-family: "Segoe UI", "Arial";
+}
+
+.page {
+    -fx-background-color: #f3f5f8;
+}
+
+.topbar {
+    -fx-background-color: white;
+    -fx-padding: 22 18 22 18;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0.2, 0, 2);
+}
+
+.logo-title {
+    -fx-text-fill: #006b62;
+    -fx-font-size: 26px;
+    -fx-font-weight: 900;
+}
+
+.logo-subtitle {
+    -fx-text-fill: #2f3747;
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+}
+
+.circle-btn {
+    -fx-background-color: white;
+    -fx-border-color: #222b3a;
+    -fx-border-radius: 50;
+    -fx-background-radius: 50;
+    -fx-min-width: 44;
+    -fx-min-height: 44;
+    -fx-font-size: 18;
+}
+
+.circle-dark {
+    -fx-background-color: #222b3a;
+    -fx-text-fill: white;
+    -fx-background-radius: 50;
+    -fx-min-width: 44;
+    -fx-min-height: 44;
+    -fx-font-size: 18;
+}
+
+.clean-scroll,
+.clean-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.content {
+    -fx-background-color: transparent;
+}
+
+.tabs {
+    -fx-padding: 8 0 8 0;
+}
+
+.tab-active {
+    -fx-text-fill: #2f3747;
+    -fx-font-size: 23px;
+    -fx-font-weight: 500;
+}
+
+.tab-link {
+    -fx-text-fill: #2f3747;
+    -fx-font-size: 23px;
+    -fx-underline: true;
+    -fx-font-weight: 500;
+}
+
+.search-card {
+    -fx-background-color: white;
+    -fx-background-radius: 26;
+    -fx-padding: 25 24 28 24;
+    -fx-spacing: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 22, 0.2, 0, 8);
+}
+
+.last-search {
+    -fx-text-fill: #2f3747;
+    -fx-font-size: 18px;
+    -fx-underline: true;
+}
+
+.input-box {
+    -fx-background-color: white;
+    -fx-border-color: #2f3747;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 12 14 12 14;
+}
+
+.input-box-small {
+    -fx-background-color: white;
+    -fx-border-color: #2f3747;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 12 14 12 14;
+    -fx-pref-width: 130;
+}
+
+.input-label {
+    -fx-text-fill: #2f3747;
+    -fx-font-size: 15px;
+    -fx-font-weight: 800;
+}
+
+.big-combo {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-font-size: 19px;
+    -fx-font-weight: 800;
+}
+
+.big-combo .arrow-button {
+    -fx-opacity: 0;
+}
+
+.swap-floating,
+.swap-search {
+    -fx-background-color: #222b3a;
+    -fx-text-fill: white;
+    -fx-background-radius: 50;
+    -fx-font-size: 25px;
+    -fx-font-weight: 900;
+    -fx-min-width: 62;
+    -fx-min-height: 62;
+    -fx-max-width: 62;
+    -fx-max-height: 62;
+    -fx-translate-x: 280;
+    -fx-translate-y: -3;
+}
+
+.red-main-button {
+    -fx-background-color: #d80b35;
+    -fx-text-fill: white;
+    -fx-background-radius: 28;
+    -fx-padding: 16 28 16 28;
+    -fx-font-size: 17px;
+    -fx-font-weight: 900;
+    -fx-letter-spacing: 2px;
+    -fx-cursor: hand;
+}
+
+.info-card {
+    -fx-background-color: #eef0f3;
+    -fx-background-radius: 14;
+    -fx-padding: 16;
+    -fx-border-color: transparent transparent transparent #00746b;
+    -fx-border-width: 0 0 0 8;
+}
+
+.info-icon {
+    -fx-text-fill: #00746b;
+    -fx-font-size: 23px;
+}
+
+.info-title {
+    -fx-text-fill: #2f3747;
+    -fx-font-size: 18px;
+    -fx-font-weight: 900;
+}
+
+.info-text {
+    -fx-text-fill: #5f6573;
+    -fx-font-size: 15px;
+}
+
+.banner-card {
+    -fx-background-color: linear-gradient(to right, #006b62, #1d2c44);
+    -fx-background-radius: 24;
+    -fx-padding: 26;
+}
+
+.banner-title {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: 900;
+}
+
+.banner-text {
+    -fx-text-fill: rgba(255,255,255,0.85);
+    -fx-font-size: 15px;
+}
+
+.modal-header {
+    -fx-background-color: white;
+    -fx-padding: 24 20 18 20;
+    -fx-border-color: transparent transparent #e3e5e8 transparent;
+}
+
+.modal-title {
+    -fx-text-fill: #2f3747;
+    -fx-font-size: 28px;
+    -fx-font-weight: 700;
+}
+
+.close-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #2f3747;
+    -fx-font-size: 42px;
+}
+
+.date-custom,
+.time-field,
+.spinner-custom {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-font-size: 18px;
+    -fx-font-weight: 800;
+}
+
+.strong-value {
+    -fx-text-fill: #1f2937;
+    -fx-font-size: 19px;
+    -fx-font-weight: 900;
+}
+
+.discount-link {
+    -fx-text-fill: #2f3747;
+    -fx-font-size: 18px;
+    -fx-underline: true;
+}
+
+.route-header {
+    -fx-background-color: white;
+    -fx-padding: 18 12 18 12;
+}
+
+.route-title {
+    -fx-text-fill: black;
+    -fx-font-size: 19px;
+    -fx-font-weight: 900;
+}
+
+.route-subtitle {
+    -fx-text-fill: #5f6573;
+    -fx-font-size: 15px;
+    -fx-font-weight: 700;
+}
+
+.edit-btn {
+    -fx-background-color: #eef0f3;
+    -fx-background-radius: 14;
+    -fx-min-width: 52;
+    -fx-min-height: 52;
+    -fx-font-size: 22px;
+}
+
+.flight-list {
+    -fx-background-color: #f3f5f8;
+    -fx-padding: 8;
+}
+
+.flight-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 8;
+}
+
+.flight-card {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #e1e4e8;
+    -fx-border-radius: 10;
+    -fx-padding: 14 10 14 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0.1, 0, 2);
+    -fx-cursor: hand;
+}
+
+.logo-green {
+    -fx-text-fill: #00746b;
+    -fx-font-size: 13px;
+    -fx-font-weight: 900;
+}
+
+.logo-red {
+    -fx-text-fill: #d80b35;
+    -fx-font-size: 13px;
+    -fx-font-weight: 900;
+}
+
+.price-red {
+    -fx-text-fill: #d80b35;
+    -fx-font-size: 28px;
+    -fx-font-weight: 900;
+}
+
+.time-big {
+    -fx-text-fill: #006b62;
+    -fx-font-size: 24px;
+    -fx-font-weight: 900;
+}
+
+.duration {
+    -fx-text-fill: #727887;
+    -fx-font-size: 14px;
+}
+
+.station {
+    -fx-text-fill: #111827;
+    -fx-font-size: 16px;
+    -fx-font-weight: 500;
+}
+
+.airport-small {
+    -fx-text-fill: #697181;
+    -fx-font-size: 12px;
+}
+
+.details-label {
+    -fx-text-fill: #5f6573;
+    -fx-font-size: 16px;
+    -fx-font-weight: 800;
+}
+
+.bottom-bar {
+    -fx-background-color: white;
+    -fx-padding: 14 18 14 18;
+}
+
+.back-home-btn {
+    -fx-background-color: #eef0f3;
+    -fx-text-fill: #00746b;
+    -fx-background-radius: 50;
+    -fx-font-size: 24px;
+    -fx-font-weight: 900;
+    -fx-min-width: 54;
+    -fx-min-height: 54;
+}
+
+.service-title {
+    -fx-text-fill: black;
+    -fx-font-size: 21px;
+    -fx-font-weight: 900;
+}
+
+.plain-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: black;
+    -fx-font-size: 18px;
+    -fx-font-weight: 800;
+}
+
+.service-flight {
+    -fx-text-fill: #00746b;
+    -fx-font-size: 19px;
+    -fx-font-weight: 900;
+}
+
+.service-route {
+    -fx-text-fill: black;
+    -fx-font-size: 20px;
+    -fx-font-weight: 900;
+}
+
+.service-info {
+    -fx-text-fill: black;
+    -fx-font-size: 16px;
+    -fx-font-weight: 700;
+}
+
+.section-grey {
+    -fx-text-fill: #727887;
+    -fx-font-size: 20px;
+    -fx-font-weight: 900;
+}
+
+.class-tabs {
+    -fx-background-color: #006b62;
+}
+
+.class-tab-active {
+    -fx-background-color: #00746b;
+    -fx-padding: 18;
+}
+
+.class-tab {
+    -fx-background-color: #006b62;
+    -fx-padding: 18;
+}
+
+.class-tab-title {
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: 900;
+}
+
+.class-tab-sub {
+    -fx-text-fill: rgba(255,255,255,0.75);
+    -fx-font-size: 14px;
+    -fx-font-weight: 700;
+}
+
+.offer-radio {
+    -fx-background-color: white;
+    -fx-border-color: #d9dde5;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 18;
+    -fx-text-fill: #111827;
+    -fx-font-size: 19px;
+    -fx-font-weight: 900;
+}
+
+.offer-card {
+    -fx-background-color: white;
+    -fx-border-color: #d9dde5;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 18;
+}
+
+.offer-title {
+    -fx-text-fill: black;
+    -fx-font-size: 20px;
+    -fx-font-weight: 900;
+}
+
+.offer-subtitle {
+    -fx-text-fill: #5f6573;
+    -fx-font-size: 14px;
+}
+
+.offer-price {
+    -fx-text-fill: #d80b35;
+    -fx-font-size: 24px;
+    -fx-font-weight: 900;
+}
+
+.other-offers {
+    -fx-background-color: #eef0f3;
+    -fx-text-fill: #00746b;
+    -fx-background-radius: 22;
+    -fx-padding: 14 18 14 18;
+    -fx-font-size: 17px;
+    -fx-font-weight: 900;
+}
+
+.payment-bar {
+    -fx-background-color: white;
+    -fx-padding: 12 16 12 16;
+    -fx-spacing: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 12, 0.2, 0, -2);
+}
+
+.seat-text {
+    -fx-text-fill: #5f6573;
+    -fx-font-size: 16px;
+    -fx-font-weight: 900;
+}
+
+.continue-btn {
+    -fx-background-color: #d80b35;
+    -fx-text-fill: white;
+    -fx-background-radius: 28;
+    -fx-padding: 15 22 15 22;
+    -fx-font-size: 16px;
+    -fx-font-weight: 900;
+}
+
+.login-card {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-padding: 24 18 24 18;
+}
+
+.login-title {
+    -fx-text-fill: black;
+    -fx-font-size: 23px;
+    -fx-font-weight: 900;
+}
+
+.login-subtitle {
+    -fx-text-fill: #5f6573;
+    -fx-font-size: 16px;
+}
+
+.passenger-title {
+    -fx-text-fill: black;
+    -fx-font-size: 23px;
+    -fx-font-weight: 900;
+}
+
+.warning-card {
+    -fx-background-color: #fff8e8;
+    -fx-border-color: #f2d57e;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 14;
+}
+
+.warning-icon {
+    -fx-text-fill: #e2a900;
+    -fx-font-size: 20px;
+}
+
+.warning-text {
+    -fx-text-fill: black;
+    -fx-font-size: 16px;
+    -fx-font-weight: 800;
+}
+
+.form-card {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-padding: 22 16 22 16;
+}
+
+.form-field {
+    -fx-background-color: white;
+    -fx-border-color: #e1e4e8;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 14;
+    -fx-font-size: 17px;
+}
+
+.small-muted {
+    -fx-text-fill: #5f6573;
+    -fx-font-size: 14px;
+    -fx-font-weight: 800;
+}
+
+.timer {
+    -fx-text-fill: black;
+    -fx-font-size: 17px;
+    -fx-font-weight: 900;
+}
+
+.cart-price {
+    -fx-text-fill: black;
+    -fx-font-size: 19px;
+    -fx-font-weight: 900;
+}
+
+.see-link {
+    -fx-text-fill: #00746b;
+    -fx-font-size: 13px;
+    -fx-font-weight: 900;
+    -fx-underline: true;
+}
